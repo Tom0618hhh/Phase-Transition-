@@ -67,7 +67,7 @@ CONFIG = {
     "code_version": "v3.3.0_depth_tanh_hidden64_dense17P_gain5over3_multifreq_epoch12000_no_P1",
 
     # Task definition
-    "activation_list": ["tanh"],
+    "activation_list": ["relu","gelu","tanh"],
     "n_data": 12000,
     "input_dim": 1,
     "hidden": 64,
