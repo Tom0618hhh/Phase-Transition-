@@ -55,7 +55,7 @@ CONFIG = {
     "run_id_prefix": "hybrid_trainable_ratio_reproducible",
     "code_version": "v3.2.0_depth_tanh_hidden64_dense17P_gain5over3_no_P1_stability",
 
-    "activation_list": ["tanh"],
+    "activation_list": ["relu","gelu","tanh"],
     "n_data": 12000,
     "input_dim": 1,
     "hidden": 64,
