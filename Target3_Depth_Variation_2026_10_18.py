@@ -65,7 +65,7 @@ CONFIG = {
     "code_version": "v3.3.0_depth_tanh_hidden64_dense17P_gain5over3_2d_f3_grid250_epoch12000_no_P1",
 
     # Task definition
-    "activation_list": ["tanh"],
+    "activation_list": ["relu","gelu","tanh"],
 
     # 2D grid: 250 x 250 = 62500 points
     "grid_size": 250,
