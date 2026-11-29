@@ -48,8 +48,8 @@ The depth and width runs create timestamped directories. Useful outputs include 
 For each repeat \(r\) and proportion \(P\), let \(E_r(P)\) be that run's best training MSE within the training budget. For each target, activation, and architecture, first average the *log losses across repeats*, then calculate the normalized gain from those geometric means:
 
 $$
-\overline E(P)=\exp\!\left(\frac{1}{R}\sum_{r=1}^R\log E_r(P)\right),\qquad
-G(P)=\frac{\overline E(0)-\overline E(P)}{\overline E(0)-\overline E(1)}.
+\mathcal{E}(P)=\exp\left(\frac{1}{R}\sum_{r=1}^R\log \mathcal{E}_r(P)\right),\qquad
+G(P)=\frac{\mathcal{E}(0)-\mathcal{E}(P)}{\mathcal{E}(0)-\mathcal{E}(1)}.
 $$
 
 Use the actual \(P\) values saved in each run and include both \(P=0\) and \(P=1\) for the same architecture. The spherical run stores per-task JSON files under `PATH_TO_RUN_DIR/mixed_2_4_leverage_width_064/raw_task_results/` and exports per-run `experiment_results.json` in that scenario directory. Group by \(\tau\), trainable count, and repeat to calculate the same geometric-mean training gain. Resample entire repeat IDs, shared across \(P\) and \(\tau\), to obtain the pointwise bootstrap intervals used for the numerical comparison. The 90% threshold is the first measured \(P\) for which \(G(P)\geq 0.9\).
